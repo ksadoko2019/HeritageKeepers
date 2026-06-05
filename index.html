@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NATUGNIA UNION - Preserving Frafra Heritage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --earth-brown: #8B4513;
+            --terracotta: #E2725B;
+            --sahel-gold: #DAA520;
+            --savanna-green: #556B2F;
+            --clay-red: #B7410E;
+            --cream: #F5E6D3;
+            --deep-brown: #3E2723;
+            --ochre: #CC7722;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--deep-brown);
+            line-height: 1.6;
+        }
+
+        .pattern-bg {
+            background-image: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(139, 69, 19, 0.03) 10px,
+                rgba(139, 69, 19, 0.03) 20px
+            );
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, var(--deep-brown) 0%, var(--earth-brown) 100%);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-bottom: 4px solid var(--sahel-gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--sahel-gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--terracotta);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cream);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--sahel-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--sahel-gold);
+        }
+
+        .btn-portal {
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--clay-red) 100%);
+            color: var(--cream) !important;
+            padding: 0.75rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+            border: 2px solid var(--sahel-gold);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+        .btn-portal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(218, 165, 32, 0.4);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--sahel-gold) 0%, var(--ochre) 100%);
+            color: var(--deep-brown);
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(218, 165, 32, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 76px;
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.9) 0%, rgba(62, 39, 35, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1200') center/cover;
+            position: relative;
+            overflow: hidden;
+            color: var(--cream);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23DAA520' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--sahel-gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content h1 span {
+            color: var(--terracotta);
+            display: block;
+            font-size: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .hero-content .frafra-greeting {
+            font-size: 1.5rem;
+            color: var(--cream);
+            margin-bottom: 1rem;
+            font-style: italic;
+            border-left: 4px solid var(--sahel-gold);
+            padding-left: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--cream);
+            opacity: 0.95;
+        }
+
+        .hero-stats {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid var(--sahel-gold);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0 1.5rem;
+            border-right: 1px solid var(--sahel-gold);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--sahel-gold);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            margin: 0;
+            color: var(--cream);
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 5px solid var(--sahel-gold);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cultural-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: var(--terracotta);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 5%;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--deep-brown);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::before,
+        .section-title h2::after {
+            content: '◆';
+            color: var(--terracotta);
+            margin: 0 1rem;
+        }
+
+        .section-title p {
+            color: var(--earth-brown);
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+            font-size: 1.1rem;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .about-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 5px solid var(--terracotta);
+            box-shadow: 0 5px 20px rgba(139, 69, 19, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--terracotta), var(--sahel-gold), var(--savanna-green));
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .about-card i {
+            font-size: 3.5rem;
+            color: var(--earth-brown);
+            margin-bottom: 1.5rem;
+            background: var(--cream);
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .about-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--deep-brown);
+        }
+
+        .about-card p {
+            color: var(--earth-brown);
+            opacity: 0.9;
+        }
+
+        /* Heritage Section */
+        .heritage {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--deep-brown) 0%, var(--earth-brown) 100%);
+            color: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .heritage::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23DAA520' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .heritage-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .heritage-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--sahel-gold);
+        }
+
+        .heritage-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .heritage-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .heritage-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .heritage-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--sahel-gold);
+            font-weight: bold;
+        }
+
+        .heritage-image {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .heritage-image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid var(--sahel-gold);
+            transition: transform 0.3s;
+        }
+
+        .heritage-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .heritage-image img:first-child {
+            grid-column: 1 / -1;
+            height: 250px;
+        }
+
+        /* Pioneer Members Section */
+        .pioneer {
+            padding: 5rem 5%;
+            background: var(--cream);
+        }
+
+        .pioneer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .pioneer-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.2);
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .pioneer-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--sahel-gold);
+        }
+
+        .pioneer-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .pioneer-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .pioneer-info h3 {
+            font-size: 1.3rem;
+            color: var(--deep-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .pioneer-info p {
+            color: var(--earth-brown);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .pioneer-role {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--terracotta), var(--clay-red));
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Educational Programs */
+        .programs {
+            padding: 5rem 5%;
+            background: linear-gradient(to bottom, var(--cream), white);
+        }
+
+        .programs-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.15);
+            transition: all 0.3s;
+            border: 2px solid var(--cream);
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(139, 69, 19, 0.25);
+            border-color: var(--sahel-gold);
+        }
+
+        .program-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--earth-brown), var(--terracotta));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--sahel-gold);
+        }
+
+        .program-content {
+            padding: 2rem;
+        }
+
+        .program-content h3 {
+            color: var(--deep-brown);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .program-content p {
+            color: var(--earth-brown);
+            margin-bottom: 1.5rem;
+        }
+
+        .program-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--cream);
+        }
+
+        .program-meta span {
+            color: var(--savanna-green);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Portal CTA Section */
+        .portal-cta {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--clay-red) 100%);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portal-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(255,255,255,0.03) 20px,
+                rgba(255,255,255,0.03) 40px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .portal-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .portal-cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--sahel-gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .portal-cta p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .portal-btn-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            color: var(--clay-red);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            border: 3px solid var(--sahel-gold);
+            cursor: pointer;
+        }
+
+        .portal-btn-large:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .portal-btn-large i {
+            font-size: 1.5rem;
+        }
+
+        /* Cultural Elements Section */
+        .culture-showcase {
+            padding: 5rem 5%;
+            background: var(--deep-brown);
+            color: var(--cream);
+        }
+
+        .culture-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .culture-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(218, 165, 32, 0.3);
+            transition: all 0.3s;
+        }
+
+        .culture-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+            border-color: var(--sahel-gold);
+        }
+
+        .culture-item i {
+            font-size: 3rem;
+            color: var(--sahel-gold);
+            margin-bottom: 1rem;
+        }
+
+        .culture-item h3 {
+            color: var(--terracotta);
+            margin-bottom: 0.5rem;
+        }
+
+        .culture-item p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-brown);
+            color: var(--cream);
+            padding: 4rem 5% 2rem;
+            border-top: 5px solid var(--sahel-gold);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--sahel-gold);
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--cream);
+            text-decoration: none;
+            line-height: 2;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            color: var(--terracotta);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(218, 165, 32, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            border: 2px solid var(--sahel-gold);
+        }
+
+        .social-links a:hover {
+            background: var(--sahel-gold);
+            color: var(--deep-brown);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--cream);
+            opacity: 0.8;
+        }
+
+        .frafra-text {
+            font-style: italic;
+            color: var(--terracotta);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-container,
+            .heritage-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-content,
+            .pioneer-grid,
+            .programs-grid,
+            .culture-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid var(--sahel-gold);
+                padding-bottom: 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .about-content,
+            .pioneer-grid,
+            .programs-grid,
+            .culture-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .heritage-image {
+                grid-template-columns: 1fr;
+            }
+
+            .heritage-image img:first-child {
+                grid-column: 1;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content, .about-card, .pioneer-card, .program-card {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-users"></i>
+                NATUGNIA UNION
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Yɛ Farafara (Home)</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#heritage">Our Heritage</a></li>
+                <li><a href="#pioneer">Pioneers</a></li>
+                <li><a href="#programs">Education</a></li>
+                <li><a href="#" onclick="visitPortal(event)" class="btn-portal">
+                    <i class="fas fa-door-open"></i> Visit Portal
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero pattern-bg" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="frafra-greeting">"Yɛ Farafara! Tuuma be ya nɔɔrɛ!"</div>
+                <h1>Preserving Our <span>Frafra Heritage</span></h1>
+                <p>NATUGNIA UNION unites people from the Upper East Region of Ghana, celebrating our rich cultural heritage, strengthening family bonds, and educating future generations about our traditions, language, and values.</p>
+                <a href="#heritage" class="btn-primary">Explore Our Culture</a>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>Active Members</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>15+</h3>
+                        <p>Years of Unity</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>50+</h3>
+                        <p>Communities</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=800" alt="Traditional Frafra Community">
+                <div class="cultural-badge">
+                    <i class="fas fa-home"></i> Tongo Hills Heritage
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-title">
+            <h2>About NATUGNIA UNION</h2>
+            <p>Building bridges between tradition and modernity, preserving the Frafra identity for generations to come</p>
+        </div>
+        <div class="about-content">
+            <div class="about-card">
+                <i class="fas fa-users-cog"></i>
+                <h3>Strengthen Family Ties</h3>
+                <p>Connecting families across the diaspora, maintaining the strong kinship bonds that define Frafra society through regular gatherings, ceremonies, and mutual support.</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-book-open"></i>
+                <h3>Cultural Education</h3>
+                <p>Teaching the Frafra language (Farefare), traditional values, history, and customs to ensure our heritage thrives in the modern world.</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-hands-helping"></i>
+                <h3>Community Support</h3>
+                <p>Providing welfare services, educational scholarships, and development projects to uplift communities in the Upper East Region.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heritage Section -->
+    <section class="heritage" id="heritage">
+        <div class="heritage-container">
+            <div class="heritage-content">
+                <h2>Our Rich Cultural Heritage</h2>
+                <p>The Frafra people of the Upper East Region boast a vibrant culture dating back centuries. From our distinctive architecture to our colorful festivals, every aspect of our heritage tells a story.</p>
+                <p>Our traditional compound houses, known for their unique circular designs and earth construction, reflect our communal way of life. The famous Bolgatanga baskets, woven by skilled artisans, are recognized worldwide.</p>
+                <ul class="heritage-list">
+                    <li>Traditional Frafra Language (Farefare) preservation</li>
+                    <li>Annual Yam Festival (Farefare: "Nyɔkum") celebrations</li>
+                    <li>Traditional music with drums (Kpanlogo) and xylophones</li>
+                    <li>Indigenous farming techniques and crop preservation</li>
+                    <li>Traditional crafts: pottery, weaving, and blacksmithing</li>
+                    <li>Ancestral reverence and traditional governance systems</li>
+                </ul>
+                <a href="#" class="btn-primary" style="margin-top: 1rem;">Learn More About Our Culture</a>
+            </div>
+            <div class="heritage-image">
+                <img src="https://images.unsplash.com/photo-1523805009345-7448bfa28bc1?w=600" alt="Traditional Frafra Compound">
+                <img src="https://images.unsplash.com/photo-1596464716127-f9a0869f0b3b?w=300" alt="Bolgatanga Basket Weaving">
+                <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=300" alt="Traditional Dance">
+            </div>
+        </div>
+    </section>
+
+    <!-- Pioneer Members Section -->
+    <section class="pioneer" id="pioneer">
+        <div class="section-title">
+            <h2>Our Pioneer Members</h2>
+            <p>Honoring the visionaries who founded NATUGNIA UNION to preserve our heritage</p>
+        </div>
+        <div class="pioneer-grid">
+            <div class="pioneer-card">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400" alt="Dr. Emmanuel Atanga">
+                <div class="pioneer-info">
+                    <h3>Dr. Emmanuel Atanga</h3>
+                    <p>Founded the union with a vision to unite all Frafra people and preserve our cultural identity.</p>
+                    <span class="pioneer-role">Founding President</span>
+                </div>
+            </div>
+            <div class="pioneer-card">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400" alt="Mrs. Adongo Ayariga">
+                <div class="pioneer-info">
+                    <h3>Mrs. Adongo Ayariga</h3>
+                    <p>Championed women's participation and cultural education programs for youth.</p>
+                    <span class="pioneer-role">Vice President</span>
+                </div>
+            </div>
+            <div class="pioneer-card">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400" alt="Mr. Clement Abanga">
+                <div class="pioneer-info">
+                    <h3>Mr. Clement Abanga</h3>
+                    <p>Established the union's constitution and membership framework.</p>
+                    <span class="pioneer-role">General Secretary</span>
+                </div>
+            </div>
+            <div class="pioneer-card">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400" alt="Mrs. Grace Tengan">
+                <div class="pioneer-info">
+                    <h3>Mrs. Grace Tengan</h3>
+                    <p>Led community development initiatives and traditional craft preservation.</p>
+                    <span class="pioneer-role">Treasurer</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Programs -->
+    <section class="programs" id="programs">
+        <div class="section-title">
+            <h2>Educational Programs</h2>
+            <p>Learning platforms to preserve and promote Frafra culture and heritage</p>
+        </div>
+        <div class="programs-grid">
+            <div class="program-card">
+                <div class="program-image">
+                    <i class="fas fa-language"></i>
+                </div>
+                <div class="program-content">
+                    <h3>Frafra Language Classes</h3>
+                    <p>Learn to speak, read, and write in Farefare. Classes available for all ages, from beginners to advanced levels.</p>
+                    <div class="program-meta">
+                        <span><i class="fas fa-clock"></i> Weekly</span>
+                        <span><i class="fas fa-users"></i> All Levels</span>
+                    </div>
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-image">
+                    <i class="fas fa-drum"></i>
+                </div>
+                <div class="program-content">
+                    <h3>Traditional Music & Dance</h3>
+                    <p>Master traditional Frafra drums, xylophone, and dance forms that tell the stories of our ancestors.</p>
+                    <div class="program-meta">
+                        <span><i class="fas fa-clock"></i> Bi-weekly</span>
+                        <span><i class="fas fa-music"></i> Cultural</span>
+                    </div>
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-image">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="program-content">
+                    <h3>Sustainable Farming</h3>
+                    <p>Learn indigenous agricultural techniques, crop rotation, and preservation methods used in the Upper East.</p>
+                    <div class="program-meta">
+                        <span><i class="fas fa-clock"></i> Seasonal</span>
+                        <span><i class="fas fa-leaf"></i> Agriculture</span>
+                    </div>
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-image">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <div class="program-content">
+                    <h3>Traditional Crafts</h3>
+                    <p>Basket weaving, pottery making, and traditional smock (Fugu) sewing from master artisans.</p>
+                    <div class="program-meta">
+                        <span><i class="fas fa-clock"></i> Monthly</span>
+                        <span><i class="fas fa-hands"></i> Handicrafts</span>
+                    </div>
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-image">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <div class="program-content">
+                    <h3>History & Governance</h3>
+                    <p>Understanding traditional leadership systems, clan structures, and the history of Frafra kingdoms.</p>
+                    <div class="program-meta">
+                        <span><i class="fas fa-clock"></i> Quarterly</span>
+                        <span><i class="fas fa-book"></i> History</span>
+                    </div>
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-image">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="program-content">
+                    <h3>Traditional Medicine</h3>
+                    <p>Knowledge of indigenous herbs, healing practices, and holistic wellness from our ancestors.</p>
+                    <div class="program-meta">
+                        <span><i class="fas fa-clock"></i> Monthly</span>
+                        <span><i class="fas fa-leaf"></i> Health</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultural Elements -->
+    <section class="culture-showcase">
+        <div class="section-title">
+            <h2 style="color: var(--sahel-gold);">Cultural Pillars</h2>
+            <p style="color: var(--cream); opacity: 0.9;">The foundations of Frafra society</p>
+        </div>
+        <div class="culture-grid">
+            <div class="culture-item">
+                <i class="fas fa-home"></i>
+                <h3>Compound System</h3>
+                <p>Traditional communal living</p>
+            </div>
+            <div class="culture-item">
+                <i class="fas fa-utensils"></i>
+                <h3>Cuisine</h3>
+                <p>Tuo Zaafi, Ayoyo soup</p>
+            </div>
+            <div class="culture-item">
+                <i class="fas fa-tshirt"></i>
+                <h3>Traditional Wear</h3>
+                <p>Fugu smocks & beads</p>
+            </div>
+            <div class="culture-item">
+                <i class="fas fa-pray"></i>
+                <h3>Spirituality</h3>
+                <p>Ancestral reverence</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portal CTA Section -->
+    <section class="portal-cta">
+        <div class="portal-content">
+            <h2><i class="fas fa-user-circle"></i> Members Portal</h2>
+            <p>Access your membership dashboard to check dues, payment history, event registrations, and exclusive cultural resources</p>
+            <a href="#" onclick="visitPortal(event)" class="portal-btn-large">
+                <i class="fas fa-sign-in-alt"></i>
+                Visit Portal
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>NATUGNIA UNION</h3>
+                <p>Preserving and promoting the rich cultural heritage of the Frafra people of the Upper East Region, Ghana.</p>
+                <p class="frafra-text">"Tuuma be ya nɔɔrɛ!"<br>(Unity is strength!)</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#about">About Us</a><br>
+                <a href="#heritage">Our Heritage</a><br>
+                <a href="#pioneer">Pioneer Members</a><br>
+                <a href="#programs">Educational Programs</a><br>
+                <a href="#" onclick="visitPortal(event)">Members Portal</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Bolgatanga, Upper East Region, Ghana</p>
+                <p><i class="fas fa-phone"></i> +233 24 XXX XXXX</p>
+                <p><i class="fas fa-envelope"></i> info@natugniaunion.org</p>
+                <p><i class="fas fa-globe"></i> www.natugniaunion.org</p>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe to receive updates on cultural events, educational programs, and union activities.</p>
+                <form style="margin-top: 1rem;">
+                    <input type="email" placeholder="Your email address" style="padding: 0.75rem; border-radius: 5px; border: none; width: 100%; margin-bottom: 0.5rem; background: rgba(255,255,255,0.9);">
+                    <button class="btn-primary" style="width: 100%; padding: 0.75rem;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NATUGNIA UNION. All rights reserved. | <span class="frafra-text">Yɛ Farafara! (Welcome!)</span></p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Celebrating Frafra Culture, Language & Heritage</p>
+        </div>
+    </footer>
+
+    <script>
+        // Portal URL - opens in the same tab
+        const PORTAL_URL = "https://script.google.com/macros/s/AKfycbyH5qRV94LKY2WkRyYuL9dQZexbbPyam4UCEtCX6lPmKCPz6JggI26usp9samPzjHuN/exec";
+
+        // Function to visit portal - navigates in the SAME tab (no new tab)
+        function visitPortal(event) {
+            if (event) {
+                event.preventDefault();
+            }
+            // Use window.location.href to navigate in the same tab
+            // This avoids opening multiple tabs
+            window.location.href = PORTAL_URL;
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                // Skip if it's the portal button or empty hash
+                if (href === '#' || this.classList.contains('btn-portal') || this.classList.contains('portal-btn-large')) {
+                    return;
+                }
+                
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.4)';
+            } else {
+                nav.style.boxShadow = '0 4px 15px rgba(0,0,0,0.3)';
+            }
+        });
+    </script>
+</body>
+</html>
